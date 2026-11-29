@@ -8,10 +8,10 @@
         @endif
     </h1>
     <p>
-        <a href="{{ route('eventos.index') }}">todos</a> ·
-        <a href="{{ route('eventos.index', ['tipo' => 'workshop']) }}">workshops</a> ·
-        <a href="{{ route('eventos.index', ['tipo' => 'palestra']) }}">palestras</a> ·
-        <a href="{{ route('eventos.index', ['tipo' => 'hackathon']) }}">hackathons</a>
+        <a href="{{ route('eventos.index') }}">todos</a>
+        @foreach ($tipos as $t)
+            · <a href="{{ route('eventos.index', ['tipo' => $t->slug]) }}">{{ $t->nome }}</a>
+        @endforeach
     </p>
     <table>
         <thead>

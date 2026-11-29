@@ -1,7 +1,9 @@
 @props(['evento'])
 
 <article {{ $attributes->merge(['class' => 'cartao']) }}>
-    <span class="etiqueta etiqueta-{{ $evento->tipo }}">{{ ucfirst($evento->tipo) }}</span>
+    <span class="etiqueta etiqueta-{{ $evento->tipo->slug }}">
+        <a href="{{ route('tipos.show', $evento->tipo->slug) }}">{{ $evento->tipo->nome }}</a>
+    </span>
     <h3>
         <a href="{{ route('eventos.show', $evento->id) }}">{{ $evento->titulo }}</a>
     </h3>
