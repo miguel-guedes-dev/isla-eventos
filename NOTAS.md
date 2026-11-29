@@ -60,3 +60,6 @@ Porque insere 20 eventos inventados (títulos sem sentido, datas e inscritos ale
 
 PL06 - A2: que tabela?
 (new App\Models\Evento)->getTable() dá "eventos". Str::plural('local') dá "locals" e Str::plural('autor') dá "autors", porque o Laravel faz o plural em inglês (acrescenta um s). Se o modelo se chamasse Local, o Laravel ia procurar a tabela "locals" e a tabela verdadeira, "locais", não era encontrada (erro: Table 'locals' doesn't exist). Resolve-se com #[Table('locais')] por cima da classe, que diz ao modelo o nome certo da tabela.
+
+PL06 - B3: porque é que o TipoSeeder corre antes do EventoSeeder
+Porque cada evento tem uma chave estrangeira (tipo_id) que aponta para a tabela tipos, e o EventoSeeder vai buscar os ids dos tipos com Tipo::pluck('id', 'slug'). Se o EventoSeeder corresse primeiro, a tabela tipos ainda estava vazia, por isso $tipos['workshop'] não existia (erro) e não havia tipos a que ligar os eventos. Primeiro têm de existir os tipos (o lado "um"), e só depois os eventos (o lado "muitos").
