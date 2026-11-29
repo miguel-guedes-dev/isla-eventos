@@ -57,3 +57,6 @@ Em /eventos?tipo=' OR '1'='1 não aparece nenhum evento (aparece o alerta "Não 
 
 PL05 - Desafio: porque é que o EventosAleatoriosSeeder não deve correr sempre
 Porque insere 20 eventos inventados (títulos sem sentido, datas e inscritos aleatórios) sempre que é executado, por isso só serve para testes e desenvolvimento. Se corresse sempre, por exemplo no DatabaseSeeder ou num servidor a sério, enchia a base de dados com eventos falsos, que apareciam aos utilizadores misturados com os reais, e cada vez que corresse acrescentava mais 20, por isso é que só se corre à mão, com --class.
+
+PL06 - A2: que tabela?
+(new App\Models\Evento)->getTable() dá "eventos". Str::plural('local') dá "locals" e Str::plural('autor') dá "autors", porque o Laravel faz o plural em inglês (acrescenta um s). Se o modelo se chamasse Local, o Laravel ia procurar a tabela "locals" e a tabela verdadeira, "locais", não era encontrada (erro: Table 'locals' doesn't exist). Resolve-se com #[Table('locais')] por cima da classe, que diz ao modelo o nome certo da tabela.
