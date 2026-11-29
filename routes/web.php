@@ -53,8 +53,8 @@ Route::get('/perfil/{interesse}', function ($interesse) use ($interesses) {
 Route::get('/eventos', [EventoController::class, 'index'])->name('eventos.index');
 
 
-Route::get('/eventos/{id}', [EventoController::class, 'show'])
-    ->whereNumber('id')
+Route::get('/eventos/{evento}', [EventoController::class, 'show'])
+    ->whereNumber('evento')
     ->name('eventos.show');
 
 Route::get('/eventos/proximos', function () {

@@ -54,3 +54,6 @@ Ao mudar o título de um evento no phpMyAdmin e recarregar, a página mostra o t
 
 PL05 - D5: a injeção que não acontece
 Em /eventos?tipo=' OR '1'='1 não aparece nenhum evento (aparece o alerta "Não há eventos para mostrar"), porque o texto é tratado só como um valor a comparar com a coluna tipo e nenhum evento tem esse tipo. O SQL gerado é: select * from `eventos` where `tipo` = ?. O ? é um marcador (placeholder): o valor vai separado da query, por isso a base de dados trata-o sempre como dados e nunca como código SQL, e o ' OR '1'='1 não consegue alterar a query. É assim que o Query Builder protege contra injeção de SQL.
+
+PL05 - Desafio: porque é que o EventosAleatoriosSeeder não deve correr sempre
+Porque insere 20 eventos inventados (títulos sem sentido, datas e inscritos aleatórios) sempre que é executado, por isso só serve para testes e desenvolvimento. Se corresse sempre, por exemplo no DatabaseSeeder ou num servidor a sério, enchia a base de dados com eventos falsos, que apareciam aos utilizadores misturados com os reais, e cada vez que corresse acrescentava mais 20, por isso é que só se corre à mão, com --class.
